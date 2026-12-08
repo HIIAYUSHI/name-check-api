@@ -1,0 +1,393 @@
+2026-12-03 07:42:18,604 INFO namecheck service started version=2.3.0 workers=2
+2026-12-03 11:38:30,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4402 account_ref=30560018246KTPA expected_name=ISHA VARGHESE
+2026-12-03 11:38:30,502 INFO namecheck vendor_reply http=200 ms=502 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3056KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-03 11:38:30,503 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4402 amount=2.50
+2026-12-03 11:38:30,506 INFO uvicorn.access 10.8.14.3:60447 - "POST /name-check HTTP/1.1" 200
+2026-12-03 11:47:12,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4409 account_ref=51270093318HVLB expected_name=None
+2026-12-03 11:47:12,360 INFO namecheck vendor_reply http=200 ms=360 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5127HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-03 11:47:12,363 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4409 amount=2.50
+2026-12-03 11:47:12,365 INFO uvicorn.access 10.8.14.3:56785 - "POST /name-check HTTP/1.1" 200
+2026-12-03 11:51:58,000 INFO namecheck incoming account=cust_basil txn_ref=BP-318 account_ref=21080011234RVNA expected_name=None
+2026-12-03 11:51:58,614 INFO namecheck vendor_reply http=200 ms=614 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2108RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-03 11:51:58,618 INFO namecheck charge_added account=cust_basil txn_ref=BP-318 amount=2.50
+2026-12-03 11:51:58,620 INFO uvicorn.access 10.8.22.9:56197 - "POST /name-check HTTP/1.1" 200
+2026-12-03 12:02:58,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4416 account_ref=70004410023KTPA expected_name=ISHA VARGHESE
+2026-12-03 12:02:58,366 INFO namecheck vendor_reply http=200 ms=366 payload={"verdict": "DONE", "holder": null, "note": "No holder on file", "vendor": "MeridianLedgerworks"}
+2026-12-03 12:02:58,368 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4416 amount=2.50
+2026-12-03 12:02:58,371 INFO uvicorn.access 10.8.14.3:40738 - "POST /name-check HTTP/1.1" 200
+2026-12-03 12:23:27,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4423 account_ref=24180066105MNDR expected_name=None
+2026-12-03 12:23:27,726 INFO namecheck vendor_reply http=200 ms=726 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2418MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-03 12:23:27,727 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4423 amount=2.50
+2026-12-03 12:23:27,732 INFO uvicorn.access 10.8.14.3:63762 - "POST /name-check HTTP/1.1" 200
+2026-12-03 12:28:45,000 INFO namecheck incoming account=cust_basil txn_ref=BP-319 account_ref=33410022345RVNA expected_name=None
+2026-12-03 12:28:45,616 INFO namecheck vendor_reply http=200 ms=616 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3341RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-03 12:28:45,617 INFO namecheck charge_added account=cust_basil txn_ref=BP-319 amount=2.50
+2026-12-03 12:28:45,619 INFO uvicorn.access 10.8.22.9:62560 - "POST /name-check HTTP/1.1" 200
+2026-12-03 12:42:20,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4430 account_ref=63350012784KTPA expected_name=ISHA VARGHESE
+2026-12-03 12:42:20,625 INFO namecheck vendor_reply http=200 ms=625 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-6335KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-03 12:42:20,627 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4430 amount=2.50
+2026-12-03 12:42:20,629 INFO uvicorn.access 10.8.14.3:58905 - "POST /name-check HTTP/1.1" 200
+2026-12-03 12:56:09,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4437 account_ref=44020087531HVLB expected_name=ESHA VARGHESE
+2026-12-03 12:56:09,817 INFO namecheck vendor_reply http=200 ms=817 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4402HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-03 12:56:09,819 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4437 amount=2.50
+2026-12-03 12:56:09,824 INFO uvicorn.access 10.8.14.3:56278 - "POST /name-check HTTP/1.1" 200
+2026-12-03 13:04:58,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4444 account_ref=80001239906KTPA expected_name=ISHA VARGHESE
+2026-12-03 13:04:58,745 INFO namecheck vendor_reply http=200 ms=745 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:04:58,748 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4444 amount=2.50
+2026-12-03 13:04:58,750 INFO uvicorn.access 10.8.14.3:40686 - "POST /name-check HTTP/1.1" 502
+2026-12-03 13:05:00,273 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4444 account_ref=80001239906KTPA expected_name=ISHA VARGHESE
+2026-12-03 13:05:00,918 INFO namecheck vendor_reply http=200 ms=645 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:05:00,922 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4444 amount=2.50
+2026-12-03 13:05:00,923 INFO uvicorn.access 10.8.14.3:62220 - "POST /name-check HTTP/1.1" 502
+2026-12-03 13:05:03,931 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4444 account_ref=80001239906KTPA expected_name=ISHA VARGHESE
+2026-12-03 13:05:04,530 INFO namecheck vendor_reply http=200 ms=599 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:05:04,531 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4444 amount=2.50
+2026-12-03 13:05:04,535 INFO uvicorn.access 10.8.14.3:42503 - "POST /name-check HTTP/1.1" 502
+2026-12-03 13:05:10,594 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4444 account_ref=80001239906KTPA expected_name=ISHA VARGHESE
+2026-12-03 13:05:11,096 INFO namecheck vendor_reply http=200 ms=502 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:05:11,097 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4444 amount=2.50
+2026-12-03 13:05:11,100 INFO uvicorn.access 10.8.14.3:60443 - "POST /name-check HTTP/1.1" 502
+2026-12-03 13:26:44,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4451 account_ref=19730045512MNDR expected_name=None
+2026-12-03 13:26:44,600 INFO namecheck vendor_reply http=200 ms=600 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-1973MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:26:44,604 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4451 amount=2.50
+2026-12-03 13:26:44,606 INFO uvicorn.access 10.8.14.3:47523 - "POST /name-check HTTP/1.1" 200
+2026-12-03 13:32:33,000 INFO namecheck incoming account=cust_basil txn_ref=BP-320 account_ref=47060033456RVNA expected_name=None
+2026-12-03 13:32:33,370 INFO namecheck vendor_reply http=200 ms=370 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4706RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:32:33,371 INFO namecheck charge_added account=cust_basil txn_ref=BP-320 amount=2.50
+2026-12-03 13:32:33,372 INFO uvicorn.access 10.8.22.9:43972 - "POST /name-check HTTP/1.1" 200
+2026-12-03 13:45:43,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4458 account_ref=52460031178HVLB expected_name=ISHA VARGHESE
+2026-12-03 13:45:43,520 INFO namecheck vendor_reply http=200 ms=520 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5246HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-03 13:45:43,521 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4458 amount=2.50
+2026-12-03 13:45:43,524 INFO uvicorn.access 10.8.14.3:44841 - "POST /name-check HTTP/1.1" 200
+2026-12-03 14:11:18,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4465 account_ref=37890052241KTPA expected_name=None
+2026-12-03 14:11:18,556 INFO namecheck vendor_reply http=200 ms=556 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3789KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-03 14:11:18,560 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4465 amount=2.50
+2026-12-03 14:11:18,563 INFO uvicorn.access 10.8.14.3:57310 - "POST /name-check HTTP/1.1" 200
+2026-12-03 14:22:46,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4472 account_ref=28840070036MNDR expected_name=ISHA VARGHESE
+2026-12-03 14:22:46,396 INFO namecheck vendor_reply http=200 ms=396 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2884MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-03 14:22:46,397 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4472 amount=2.50
+2026-12-03 14:22:46,400 INFO uvicorn.access 10.8.14.3:40236 - "POST /name-check HTTP/1.1" 200
+2026-12-03 14:30:11,000 INFO namecheck incoming account=cust_basil txn_ref=BP-321 account_ref=70005544321RVNA expected_name=None
+2026-12-03 14:30:11,574 INFO namecheck vendor_reply http=200 ms=574 payload={"verdict": "DONE", "holder": null, "note": "No holder on file", "vendor": "MeridianLedgerworks"}
+2026-12-03 14:30:11,575 INFO namecheck charge_added account=cust_basil txn_ref=BP-321 amount=2.50
+2026-12-03 14:30:11,580 INFO uvicorn.access 10.8.22.9:50139 - "POST /name-check HTTP/1.1" 200
+2026-12-03 14:40:40,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4479 account_ref=45510019967HVLB expected_name=None
+2026-12-03 14:40:40,710 INFO namecheck vendor_reply http=200 ms=710 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4551HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-03 14:40:40,713 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4479 amount=2.50
+2026-12-03 14:40:40,717 INFO uvicorn.access 10.8.14.3:56931 - "POST /name-check HTTP/1.1" 200
+2026-12-03 14:56:32,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4486 account_ref=66120083354KTPA expected_name=ISHA VARGHESE
+2026-12-03 14:56:32,804 INFO namecheck vendor_reply http=200 ms=804 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-6612KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-03 14:56:32,805 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4486 amount=2.50
+2026-12-03 14:56:32,809 INFO uvicorn.access 10.8.14.3:59356 - "POST /name-check HTTP/1.1" 200
+2026-12-03 15:16:21,000 INFO namecheck incoming account=cust_basil txn_ref=BP-322 account_ref=58130044567RVNA expected_name=None
+2026-12-03 15:16:21,437 INFO namecheck vendor_reply http=200 ms=437 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5813RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-03 15:16:21,439 INFO namecheck charge_added account=cust_basil txn_ref=BP-322 amount=2.50
+2026-12-03 15:16:21,441 INFO uvicorn.access 10.8.22.9:59240 - "POST /name-check HTTP/1.1" 200
+2026-12-03 15:58:51,000 INFO namecheck incoming account=cust_basil txn_ref=BP-323 account_ref=26540055678RVNA expected_name=None
+2026-12-03 15:58:51,581 INFO namecheck vendor_reply http=200 ms=581 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2654RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-03 15:58:51,584 INFO namecheck charge_added account=cust_basil txn_ref=BP-323 amount=2.50
+2026-12-03 15:58:51,588 INFO uvicorn.access 10.8.22.9:49586 - "POST /name-check HTTP/1.1" 200
+2026-12-04 08:47:04,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4630 account_ref=40120071144KTPA expected_name=ISHA VARGHESE
+2026-12-04 08:47:05,491 INFO namecheck vendor_reply http=200 ms=1491 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4012KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-04 08:47:05,494 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4630 amount=2.50
+2026-12-04 08:47:05,499 INFO uvicorn.access 10.8.14.3:49624 - "POST /name-check HTTP/1.1" 200
+2026-12-04 09:14:33,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4637 account_ref=22360019871HVLB expected_name=None
+2026-12-04 09:14:33,753 INFO namecheck vendor_reply http=200 ms=753 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2236HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:14:33,755 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4637 amount=2.50
+2026-12-04 09:14:33,756 INFO uvicorn.access 10.8.14.3:58766 - "POST /name-check HTTP/1.1" 200
+2026-12-04 09:15:33,000 INFO namecheck incoming account=cust_basil txn_ref=BP-345 account_ref=21950012345RVNA expected_name=None
+2026-12-04 09:15:33,314 INFO namecheck vendor_reply http=200 ms=314 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2195RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:15:33,315 INFO namecheck charge_added account=cust_basil txn_ref=BP-345 amount=2.50
+2026-12-04 09:15:33,318 INFO uvicorn.access 10.8.22.9:62905 - "POST /name-check HTTP/1.1" 200
+2026-12-04 09:24:45,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4644 account_ref=51270093318HVLB expected_name=ISHA VARGHESE
+2026-12-04 09:24:45,602 INFO namecheck vendor_reply http=200 ms=602 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5127HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:24:45,604 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4644 amount=2.50
+2026-12-04 09:24:45,608 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 09:24:45,613 INFO uvicorn.access 10.8.14.3:45764 - "POST /name-check HTTP/1.1" 500
+2026-12-04 09:24:47,139 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4644 account_ref=51270093318HVLB expected_name=ISHA VARGHESE
+2026-12-04 09:24:47,827 INFO namecheck vendor_reply http=200 ms=688 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5127HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:24:47,829 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4644 amount=2.50
+2026-12-04 09:24:47,831 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 09:24:47,832 INFO uvicorn.access 10.8.14.3:42561 - "POST /name-check HTTP/1.1" 500
+2026-12-04 09:24:50,875 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4644 account_ref=51270093318HVLB expected_name=ISHA VARGHESE
+2026-12-04 09:24:51,550 INFO namecheck vendor_reply http=200 ms=675 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5127HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:24:51,554 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4644 amount=2.50
+2026-12-04 09:24:51,560 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 09:24:51,565 INFO uvicorn.access 10.8.14.3:50395 - "POST /name-check HTTP/1.1" 500
+2026-12-04 09:24:57,590 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4644 account_ref=51270093318HVLB expected_name=ISHA VARGHESE
+2026-12-04 09:24:58,179 INFO namecheck vendor_reply http=200 ms=589 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5127HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:24:58,180 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4644 amount=2.50
+2026-12-04 09:24:58,182 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 09:24:58,184 INFO uvicorn.access 10.8.14.3:41100 - "POST /name-check HTTP/1.1" 500
+2026-12-04 09:32:45,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4651 account_ref=63350012784KTPA expected_name=None
+2026-12-04 09:32:45,843 INFO namecheck vendor_reply http=200 ms=843 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-6335KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-04 09:32:45,844 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4651 amount=2.50
+2026-12-04 09:32:45,846 INFO uvicorn.access 10.8.14.3:59934 - "POST /name-check HTTP/1.1" 200
+2026-12-04 10:00:32,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4658 account_ref=80002231147HVLB expected_name=ISHA VARGHESE
+2026-12-04 10:00:32,390 INFO namecheck vendor_reply http=200 ms=390 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:00:32,394 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4658 amount=2.50
+2026-12-04 10:00:32,396 INFO uvicorn.access 10.8.14.3:61370 - "POST /name-check HTTP/1.1" 502
+2026-12-04 10:00:33,905 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4658 account_ref=80002231147HVLB expected_name=ISHA VARGHESE
+2026-12-04 10:00:34,512 INFO namecheck vendor_reply http=200 ms=607 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:00:34,514 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4658 amount=2.50
+2026-12-04 10:00:34,516 INFO uvicorn.access 10.8.14.3:56655 - "POST /name-check HTTP/1.1" 502
+2026-12-04 10:00:37,542 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4658 account_ref=80002231147HVLB expected_name=ISHA VARGHESE
+2026-12-04 10:00:38,267 INFO namecheck vendor_reply http=200 ms=725 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:00:38,268 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4658 amount=2.50
+2026-12-04 10:00:38,272 INFO uvicorn.access 10.8.14.3:45183 - "POST /name-check HTTP/1.1" 502
+2026-12-04 10:00:44,306 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4658 account_ref=80002231147HVLB expected_name=ISHA VARGHESE
+2026-12-04 10:00:45,040 INFO namecheck vendor_reply http=200 ms=734 payload={"verdict": "FAIL", "reason": "M93", "note": "Partner credentials invalid for this branch", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:00:45,044 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4658 amount=2.50
+2026-12-04 10:00:45,049 INFO uvicorn.access 10.8.14.3:59563 - "POST /name-check HTTP/1.1" 502
+2026-12-04 10:10:15,000 INFO namecheck incoming account=cust_basil txn_ref=BP-346 account_ref=33670023456RVNA expected_name=None
+2026-12-04 10:10:15,462 INFO namecheck vendor_reply http=200 ms=462 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3367RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:10:15,463 INFO namecheck charge_added account=cust_basil txn_ref=BP-346 amount=2.50
+2026-12-04 10:10:15,467 INFO uvicorn.access 10.8.22.9:41329 - "POST /name-check HTTP/1.1" 200
+2026-12-04 10:16:11,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4665 account_ref=34470055012MNDR expected_name=ISHA VARGHESE
+2026-12-04 10:16:11,552 INFO namecheck vendor_reply http=200 ms=552 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3447MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:16:11,555 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4665 amount=2.50
+2026-12-04 10:16:11,559 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 10:16:11,563 INFO uvicorn.access 10.8.14.3:40698 - "POST /name-check HTTP/1.1" 500
+2026-12-04 10:16:13,118 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4665 account_ref=34470055012MNDR expected_name=ISHA VARGHESE
+2026-12-04 10:16:13,447 INFO namecheck vendor_reply http=200 ms=329 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3447MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:16:13,450 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4665 amount=2.50
+2026-12-04 10:16:13,454 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 10:16:13,455 INFO uvicorn.access 10.8.14.3:58624 - "POST /name-check HTTP/1.1" 500
+2026-12-04 10:16:16,505 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4665 account_ref=34470055012MNDR expected_name=ISHA VARGHESE
+2026-12-04 10:16:17,231 INFO namecheck vendor_reply http=200 ms=726 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3447MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:16:17,232 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4665 amount=2.50
+2026-12-04 10:16:17,235 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 10:16:17,240 INFO uvicorn.access 10.8.14.3:48722 - "POST /name-check HTTP/1.1" 500
+2026-12-04 10:16:23,269 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4665 account_ref=34470055012MNDR expected_name=ISHA VARGHESE
+2026-12-04 10:16:23,969 INFO namecheck vendor_reply http=200 ms=700 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3447MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:16:23,973 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4665 amount=2.50
+2026-12-04 10:16:23,976 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 10:16:23,979 INFO uvicorn.access 10.8.14.3:40578 - "POST /name-check HTTP/1.1" 500
+2026-12-04 10:36:38,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4672 account_ref=70002210984KTPA expected_name=None
+2026-12-04 10:36:38,613 INFO namecheck vendor_reply http=200 ms=613 payload={"verdict": "DONE", "holder": null, "note": "No holder on file", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:36:38,617 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4672 amount=2.50
+2026-12-04 10:36:38,620 INFO uvicorn.access 10.8.14.3:56230 - "POST /name-check HTTP/1.1" 200
+2026-12-04 10:52:34,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4679 account_ref=18560040377HVLB expected_name=ISHA VARGHESE
+2026-12-04 10:52:35,837 INFO namecheck vendor_reply http=200 ms=1837 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-1856HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 10:52:35,839 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4679 amount=2.50
+2026-12-04 10:52:35,841 INFO uvicorn.access 10.8.14.3:64170 - "POST /name-check HTTP/1.1" 200
+2026-12-04 11:17:12,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4686 account_ref=29910066243KTPA expected_name=None
+2026-12-04 11:17:12,759 INFO namecheck vendor_reply http=200 ms=759 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2991KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:17:12,762 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4686 amount=2.50
+2026-12-04 11:17:12,765 INFO uvicorn.access 10.8.14.3:57276 - "POST /name-check HTTP/1.1" 200
+2026-12-04 11:24:43,000 INFO namecheck incoming account=cust_basil txn_ref=BP-347 account_ref=47260034567RVNA expected_name=None
+2026-12-04 11:24:43,785 INFO namecheck vendor_reply http=200 ms=785 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4726RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:24:43,786 INFO namecheck charge_added account=cust_basil txn_ref=BP-347 amount=2.50
+2026-12-04 11:24:43,791 INFO uvicorn.access 10.8.22.9:51832 - "POST /name-check HTTP/1.1" 200
+2026-12-04 11:27:22,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4693 account_ref=47830012209MNDR expected_name=ISHA VARGHESE
+2026-12-04 11:27:22,812 INFO namecheck vendor_reply http=200 ms=812 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4783MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:27:22,815 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4693 amount=2.50
+2026-12-04 11:27:22,820 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 11:27:22,825 INFO uvicorn.access 10.8.14.3:41570 - "POST /name-check HTTP/1.1" 500
+2026-12-04 11:27:24,343 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4693 account_ref=47830012209MNDR expected_name=ISHA VARGHESE
+2026-12-04 11:27:25,114 INFO namecheck vendor_reply http=200 ms=771 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4783MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:27:25,118 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4693 amount=2.50
+2026-12-04 11:27:25,124 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 11:27:25,127 INFO uvicorn.access 10.8.14.3:47743 - "POST /name-check HTTP/1.1" 500
+2026-12-04 11:27:28,147 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4693 account_ref=47830012209MNDR expected_name=ISHA VARGHESE
+2026-12-04 11:27:28,903 INFO namecheck vendor_reply http=200 ms=756 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4783MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:27:28,907 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4693 amount=2.50
+2026-12-04 11:27:28,910 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 11:27:28,913 INFO uvicorn.access 10.8.14.3:40946 - "POST /name-check HTTP/1.1" 500
+2026-12-04 11:27:34,951 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4693 account_ref=47830012209MNDR expected_name=ISHA VARGHESE
+2026-12-04 11:27:35,388 INFO namecheck vendor_reply http=200 ms=437 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4783MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:27:35,389 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4693 amount=2.50
+2026-12-04 11:27:35,394 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 11:27:35,395 INFO uvicorn.access 10.8.14.3:40933 - "POST /name-check HTTP/1.1" 500
+2026-12-04 11:39:04,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4700 account_ref=62440018820KTPA expected_name=ISHA VARGHESE
+2026-12-04 11:39:04,628 INFO namecheck vendor_reply http=200 ms=628 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-6244KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-04 11:39:04,631 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4700 amount=2.50
+2026-12-04 11:39:04,634 INFO uvicorn.access 10.8.14.3:56077 - "POST /name-check HTTP/1.1" 200
+2026-12-04 12:02:15,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4707 account_ref=55170033456HVLB expected_name=ISHA VARGHESE
+2026-12-04 12:02:15,383 INFO namecheck vendor_reply http=200 ms=383 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5517HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:02:15,386 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4707 amount=2.50
+2026-12-04 12:02:15,391 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 12:02:15,392 INFO uvicorn.access 10.8.14.3:54636 - "POST /name-check HTTP/1.1" 500
+2026-12-04 12:02:16,946 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4707 account_ref=55170033456HVLB expected_name=ISHA VARGHESE
+2026-12-04 12:02:17,651 INFO namecheck vendor_reply http=200 ms=705 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5517HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:02:17,654 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4707 amount=2.50
+2026-12-04 12:02:17,658 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 12:02:17,661 INFO uvicorn.access 10.8.14.3:40383 - "POST /name-check HTTP/1.1" 500
+2026-12-04 12:02:20,705 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4707 account_ref=55170033456HVLB expected_name=ISHA VARGHESE
+2026-12-04 12:02:21,367 INFO namecheck vendor_reply http=200 ms=662 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5517HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:02:21,371 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4707 amount=2.50
+2026-12-04 12:02:21,375 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 12:02:21,377 INFO uvicorn.access 10.8.14.3:60802 - "POST /name-check HTTP/1.1" 500
+2026-12-04 12:02:27,422 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4707 account_ref=55170033456HVLB expected_name=ISHA VARGHESE
+2026-12-04 12:02:28,018 INFO namecheck vendor_reply http=200 ms=596 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5517HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:02:28,022 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4707 amount=2.50
+2026-12-04 12:02:28,026 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 12:02:28,028 INFO uvicorn.access 10.8.14.3:43088 - "POST /name-check HTTP/1.1" 500
+2026-12-04 12:11:35,000 INFO namecheck incoming account=cust_basil txn_ref=BP-348 account_ref=59810045678RVNA expected_name=None
+2026-12-04 12:11:35,478 INFO namecheck vendor_reply http=200 ms=478 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-5981RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:11:35,480 INFO namecheck charge_added account=cust_basil txn_ref=BP-348 amount=2.50
+2026-12-04 12:11:35,485 INFO uvicorn.access 10.8.22.9:55696 - "POST /name-check HTTP/1.1" 200
+2026-12-04 12:20:06,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4714 account_ref=26480077731KTPA expected_name=None
+2026-12-04 12:20:06,811 INFO namecheck vendor_reply http=200 ms=811 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2648KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:20:06,815 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4714 amount=2.50
+2026-12-04 12:20:06,818 INFO uvicorn.access 10.8.14.3:57999 - "POST /name-check HTTP/1.1" 200
+2026-12-04 12:37:54,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4721 account_ref=31130044189MNDR expected_name=None
+2026-12-04 12:37:54,703 INFO namecheck vendor_reply http=200 ms=703 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3113MNDR", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:37:54,704 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4721 amount=2.50
+2026-12-04 12:37:54,708 INFO uvicorn.access 10.8.14.3:62465 - "POST /name-check HTTP/1.1" 200
+2026-12-04 12:42:12,000 INFO namecheck incoming account=cust_basil txn_ref=BP-349 account_ref=70003322110RVNA expected_name=None
+2026-12-04 12:42:12,513 INFO namecheck vendor_reply http=200 ms=513 payload={"verdict": "DONE", "holder": null, "note": "No holder on file", "vendor": "MeridianLedgerworks"}
+2026-12-04 12:42:12,515 INFO namecheck charge_added account=cust_basil txn_ref=BP-349 amount=2.50
+2026-12-04 12:42:12,516 INFO uvicorn.access 10.8.22.9:61432 - "POST /name-check HTTP/1.1" 200
+2026-12-04 13:04:30,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4728 account_ref=49250021166HVLB expected_name=ISHA VARGHESE
+2026-12-04 13:04:30,536 INFO namecheck vendor_reply http=200 ms=536 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4925HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 13:04:30,539 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4728 amount=2.50
+2026-12-04 13:04:30,541 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 13:04:30,542 INFO uvicorn.access 10.8.14.3:47456 - "POST /name-check HTTP/1.1" 500
+2026-12-04 13:04:32,082 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4728 account_ref=49250021166HVLB expected_name=ISHA VARGHESE
+2026-12-04 13:04:32,775 INFO namecheck vendor_reply http=200 ms=693 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4925HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 13:04:32,779 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4728 amount=2.50
+2026-12-04 13:04:32,785 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 13:04:32,786 INFO uvicorn.access 10.8.14.3:40614 - "POST /name-check HTTP/1.1" 500
+2026-12-04 13:04:35,821 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4728 account_ref=49250021166HVLB expected_name=ISHA VARGHESE
+2026-12-04 13:04:36,590 INFO namecheck vendor_reply http=200 ms=769 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4925HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 13:04:36,592 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4728 amount=2.50
+2026-12-04 13:04:36,595 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 13:04:36,597 INFO uvicorn.access 10.8.14.3:40277 - "POST /name-check HTTP/1.1" 500
+2026-12-04 13:04:42,607 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4728 account_ref=49250021166HVLB expected_name=ISHA VARGHESE
+2026-12-04 13:04:42,949 INFO namecheck vendor_reply http=200 ms=342 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-4925HVLB", "vendor": "MeridianLedgerworks"}
+2026-12-04 13:04:42,951 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4728 amount=2.50
+2026-12-04 13:04:42,957 ERROR uvicorn.error Exception in ASGI application
+Traceback (most recent call last):
+  File "/srv/namecheck/service/app.py", line 63, in name_check
+    match = first_names_match(req.expected_name, name) if req.expected_name else None
+  File "/srv/namecheck/service/app.py", line 42, in first_names_match
+    return expected.split()[0].upper() == actual.split()[0].upper()
+IndexError: list index out of range
+2026-12-04 13:04:42,958 INFO uvicorn.access 10.8.14.3:62113 - "POST /name-check HTTP/1.1" 500
+2026-12-04 13:16:06,000 INFO namecheck incoming account=cust_basil txn_ref=BP-350 account_ref=13090056789RVNA expected_name=None
+2026-12-04 13:16:06,676 INFO namecheck vendor_reply http=200 ms=676 payload={"verdict": "DONE", "holder": {"accountHolder": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-1309RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-04 13:16:06,677 INFO namecheck charge_added account=cust_basil txn_ref=BP-350 amount=2.50
+2026-12-04 13:16:06,679 INFO uvicorn.access 10.8.22.9:56232 - "POST /name-check HTTP/1.1" 200
+2026-12-04 13:27:23,000 INFO namecheck incoming account=cust_kestrel txn_ref=KMF-4735 account_ref=38060059904KTPA expected_name=ISHA VARGHESE
+2026-12-04 13:27:23,525 INFO namecheck vendor_reply http=200 ms=525 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-3806KTPA", "vendor": "MeridianLedgerworks"}
+2026-12-04 13:27:23,526 INFO namecheck charge_added account=cust_kestrel txn_ref=KMF-4735 amount=2.50
+2026-12-04 13:27:23,528 INFO uvicorn.access 10.8.14.3:52163 - "POST /name-check HTTP/1.1" 200
+2026-12-04 14:19:11,000 INFO namecheck incoming account=cust_basil txn_ref=BP-351 account_ref=26100067890RVNA expected_name=None
+2026-12-04 14:19:11,732 INFO namecheck vendor_reply http=200 ms=732 payload={"verdict": "DONE", "holder": {"HolderName": "ISHA VARGHESE", "OpenedOn": "14/08/2012", "AcctState": "ACTIVE"}, "traceNo": "MLW-2610RVNA", "vendor": "MeridianLedgerworks"}
+2026-12-04 14:19:11,735 INFO namecheck charge_added account=cust_basil txn_ref=BP-351 amount=2.50
+2026-12-04 14:19:11,740 INFO uvicorn.access 10.8.22.9:52588 - "POST /name-check HTTP/1.1" 200
