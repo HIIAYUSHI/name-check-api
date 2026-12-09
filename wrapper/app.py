@@ -1,3 +1,4 @@
+
 import os
 import re
 import hashlib
@@ -5,6 +6,9 @@ import threading
 import uuid
 import logging
 import time
+import json
+from datetime import datetime
+from decimal import Decimal
 
 import httpx
 from fastapi import FastAPI, Header, Request
@@ -23,6 +27,16 @@ log = logging.getLogger("wrapper")
 
 app = FastAPI(title="Account Holder Verification API")
 
+http = httpx.Client(timeout=2)
+
+LEDGER = []
+IDEMPOTENCY = {}
+REQUEST_LOCKS = {}
+LOCK = threading.RLock()
+
+ACCOUNT_REF_PATTERN = re.compile(r"^[0-9]{11}[A-Z]{4}$")
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
     request: Request,
@@ -33,17 +47,6 @@ async def validation_exception_handler(
         "The request is invalid or required information is missing.",
         billed=False,
     )
-
-http = httpx.Client(timeout=2)
-
-PRICE_PER_CHECK = 2.50
-
-LEDGER = []
-IDEMPOTENCY = {}
-
-LOCK = threading.RLock()
-
-ACCOUNT_REF_PATTERN = re.compile(r"^[0-9]{11}[A-Z]{4}$")
 
 
 def provider_repeat_guard(account_id, idempotency_key):
@@ -69,7 +72,7 @@ def call_provider_with_retry(account_ref, repeat_guard):
             response = http.post(
                 f"{PROVIDER_URL}/v3/holder/resolve",
                 json={"acctRef": account_ref},
-                headers={"X-Repeat-Guard": repeat_guard},
+                headers={"X-Replay-Token": repeat_guard},
                 timeout=min(attempt_timeout, remaining),
             )
 
@@ -78,21 +81,13 @@ def call_provider_with_retry(account_ref, repeat_guard):
 
             if response.status_code >= 500:
                 last_error = "provider_error"
-
             else:
                 try:
-                    body = response.json()
+                    response.json()
                 except ValueError:
                     return response, "invalid_response"
 
-                if (
-                    isinstance(body, dict)
-                    and body.get("verdict") == "FAIL"
-                    and body.get("reason") == "M17"
-                ):
-                    last_error = "provider_error"
-                else:
-                    return response, None
+                return response, None
 
         except httpx.TimeoutException:
             last_error = "timeout"
@@ -115,11 +110,15 @@ def call_provider_with_retry(account_ref, repeat_guard):
 
     return None, "provider_error"
 
-def add_charge(account_id):
-    LEDGER.append({
-        "account_id": account_id,
-        "amount": "2.50",
-    })
+
+def add_charge(account_id, idempotency_key, result_code):
+    with LOCK:
+        LEDGER.append({
+            "account_id": account_id,
+            "idempotency_key": idempotency_key,
+            "result_code": result_code,
+            "amount": "2.50",
+        })
 
 
 def error_response(code, message):
@@ -136,6 +135,23 @@ def check_account(
     x_account_id: str = Header(...),
     idempotency_key: str | None = Header(None),
 ):
+    x_account_id = x_account_id.strip()
+
+    if not x_account_id:
+        return error_response(
+            "REQUEST_REJECTED",
+            "X-Account-Id must not be blank.",
+        )
+
+    if idempotency_key is not None:
+        idempotency_key = idempotency_key.strip()
+
+        if not idempotency_key:
+            return error_response(
+                "REQUEST_REJECTED",
+                "Idempotency-Key must not be blank.",
+            )
+
     account_ref = payload.get("account_ref")
 
     if not isinstance(account_ref, str):
@@ -162,23 +178,31 @@ def check_account(
     )
 
     with LOCK:
-        if cache_key and cache_key in IDEMPOTENCY:
-            old_request, old_response = IDEMPOTENCY[cache_key]
+        request_lock = (
+            REQUEST_LOCKS.setdefault(cache_key, threading.Lock())
+            if cache_key
+            else threading.Lock()
+        )
 
-            if old_request != request_body:
-                return error_response(
-                    "KEY_MISMATCH",
-                    "The idempotency key was used with a different request.",
+    with request_lock:
+        with LOCK:
+            if cache_key and cache_key in IDEMPOTENCY:
+                old_request, old_response = IDEMPOTENCY[cache_key]
+
+                if old_request != request_body:
+                    return error_response(
+                        "KEY_MISMATCH",
+                        "The idempotency key was used with a different request.",
+                    )
+
+                replay = dict(old_response)
+                replay["billed"] = False
+                replay["replayed"] = True
+
+                return JSONResponse(
+                    replay,
+                    status_code=200,
                 )
-
-            replay = dict(old_response)
-            replay["billed"] = False
-            replay["replayed"] = True
-
-            return JSONResponse(
-                replay,
-                status_code=200,
-            )
 
         repeat_guard = provider_repeat_guard(
             x_account_id,
@@ -211,11 +235,8 @@ def check_account(
         if provider_error is not None or response is None:
             return error_response(
                 "FEED_FAULT",
-                "The bank source returned an error.",
+                "The bank source could not process the request.",
             )
-
-
-
 
         if response.status_code >= 500:
             return error_response(
@@ -236,10 +257,16 @@ def check_account(
                 raise ValueError("Invalid provider response")
 
             if result.get("verdict") == "FAIL":
+                if result.get("reason") == "M17":
+                    return error_response(
+                        "REQUEST_REJECTED",
+                        "The account reference was rejected.",
+                    )
+
                 if result.get("reason") == "M93":
                     return error_response(
                         "REQUEST_REJECTED",
-                        "The provider rejected the account reference.",
+                        "The account reference was rejected by the provider.",
                     )
 
                 return error_response(
@@ -251,7 +278,8 @@ def check_account(
                 raise ValueError("Unexpected provider verdict")
 
             if "holder" not in result:
-                raise ValueError("Missing holder field") 
+                raise ValueError("Missing holder field")
+
             holder = result["holder"]
 
             if holder is None:
@@ -264,18 +292,24 @@ def check_account(
                 if not isinstance(holder, dict):
                     raise ValueError("Invalid holder data")
 
-                name = holder.get("HolderName") or holder.get("accountHolder")
+                name = (
+                    holder.get("HolderName")
+                    or holder.get("accountHolder")
+                    or ""
+                )
                 opened_on = holder.get("OpenedOn")
                 account_status = holder.get("AcctState")
 
-                if not all(isinstance(value, str) and value for value in (
-                    name,
-                    opened_on,
-                    account_status,
-                )):
-                    raise ValueError("Incomplete holder data")
+                if not isinstance(name, str) or not name.strip():
+                    raise ValueError("Holder name is blank")
 
-                from datetime import datetime
+                if not isinstance(opened_on, str) or not opened_on.strip():
+                    raise ValueError("Opening date is missing")
+
+                if not isinstance(account_status, str) or not account_status.strip():
+                    raise ValueError("Account status is missing")
+
+                name = name.strip()
 
                 opened_on = datetime.strptime(
                     opened_on,
@@ -286,7 +320,7 @@ def check_account(
                     None,
                     "Holder found.",
                     {
-                        "account_ref": account_ref[-4:].rjust(15, "*"),
+                        "account_masked": "XXXXXXXX" + account_ref[-7:],
                         "holder_name": name,
                         "opened_on": opened_on,
                         "account_status": account_status,
@@ -294,22 +328,25 @@ def check_account(
                     billed=True,
                 )
 
-            body = answer.body
-            import json
-            answer_body = json.loads(body)
+            answer_body = json.loads(answer.body)
 
-            add_charge(x_account_id)
+            add_charge(
+                x_account_id,
+                idempotency_key,
+                answer_body["error_code"],
+            )
 
             if cache_key:
-                IDEMPOTENCY[cache_key] = (
-                    request_body,
-                    dict(answer_body),
-                )
+                with LOCK:
+                    IDEMPOTENCY[cache_key] = (
+                        request_body,
+                        dict(answer_body),
+                    )
 
             return answer
 
         except (ValueError, TypeError, KeyError):
-            log.exception("Invalid provider response")
+            log.warning("Invalid provider response")
             return error_response(
                 "FEED_FAULT",
                 "The bank source returned an unusable response.",
@@ -318,9 +355,36 @@ def check_account(
 
 @app.get("/v1/usage")
 def usage(x_account_id: str = Header(...)):
+    x_account_id = x_account_id.strip()
+
+    if not x_account_id:
+        return error_response(
+            "REQUEST_REJECTED",
+            "X-Account-Id must not be blank.",
+        )
+
     with LOCK:
-        return [
+        entries = [
             row.copy()
             for row in LEDGER
             if row["account_id"] == x_account_id
         ]
+
+    total = sum(
+        (Decimal(row["amount"]) for row in entries),
+        Decimal("0.00"),
+    )
+
+    return {
+        "account_id": x_account_id,
+        "currency": "INR",
+        "total": f"{total:.2f}",
+        "items": [
+            {
+                "idempotency_key": row["idempotency_key"],
+                "result_code": row["result_code"],
+                "amount": row["amount"],
+            }
+            for row in entries
+        ],
+    }
