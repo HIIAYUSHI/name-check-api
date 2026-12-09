@@ -2,107 +2,169 @@
 
 ## 1. Incident Summary
 
-Kestrel Microfinance reported blank or incorrect holder names, repeated verification failures, and unexpected charges.
+Kestrel Microfinance reported incorrect or empty holder names, repeated verification failures, and unexpected usage charges.
 
-The ticket reported 34 checks in the usage page against 16 accounts checked by the customer. This is an excess of 18 recorded checks. At ₹2.50 per check, the corresponding potential excess billing is ₹45.00.
+The customer reported 34 checks in the usage page for Friday, compared with 16 accounts actually checked. This represents a difference of 18 checks. At ₹2.50 per check, the potential excess amount is ₹45.00.
 
-The customer also reported:
+The reported transaction examples were:
 
-- KMF-4651: empty holder name.
-- KMF-4644: repeated errors for an account expected to belong to ISHA VARGHESE.
-- KMF-4437: a name mismatch where the expected first name was ESHA and the provider returned ISHA.
+- **KMF-4651:** Empty holder name.
+- **KMF-4644:** Repeated errors for an account expected to belong to ISHA VARGHESE.
+- **KMF-4437:** Expected first name ESHA, while the provider returned ISHA.
 
-## 2. Root Causes Identified
+The ticket also confirmed that the customer's client retries server-error responses up to four attempts in total, with backoff.
 
-### 2.1 Provider Response Schema Variation
+## 2. Incident Timeline
 
-The provider can return holder names under either `HolderName` or `accountHolder`.
+| Date and time | Event |
+|---|---|
+| Thursday, 3 Dec 2026 | Customer reported a name mismatch for transaction KMF-4437. |
+| Friday, 4 Dec 2026, morning | Customer reported the beginning of incorrect or empty holder-name responses and repeated failures. |
+| Friday, 4 Dec 2026 | Customer's usage page showed 34 checks against 16 accounts checked. |
+| Saturday, 5 Dec 2026, 10:05 | High-priority Ticket #7318 was received from Kestrel Microfinance. |
+| Investigation and remediation | Provider response handling, validation, retry protection, idempotency, billing and concurrency behaviour were reviewed and tested. |
 
-The original service only handled one field, so a valid response using the alternate field could be interpreted as an empty name.
+The ticket provides the reported events and receipt time. Exact timestamps for the individual transactions were not included in the supplied ticket evidence.
 
-**Impact:** Some successful provider responses did not produce a usable holder name.
+## 3. Evidence and Findings
 
-**Corrective action:** Support both provider field names and validate the extracted value before treating the response as successful.
+### 3.1 Provider response schema variation
 
-### 2.2 Empty Holder Name Handling
+The provider documentation shows the holder name under `HolderName`. The original service handled only one provider field, while the provider integration could return an alternate field named `accountHolder`.
 
-The original first-name comparison logic assumed that the actual holder name contained at least one word. An empty value could cause an exception when accessing the first element of the split name.
+A response using the alternate field could therefore be interpreted as an empty holder name.
 
-**Impact:** A response with no usable holder name could cause an HTTP 500 error. This is consistent with the type of failure reported for KMF-4644, although the ticket alone does not prove the exact provider response for that transaction.
+**Corrective action implemented:**
+- Support both `HolderName` and `accountHolder`.
+- Validate the extracted holder name before processing it.
+- Treat an empty or unusable holder name as a provider response fault.
 
-**Corrective action:** Validate the holder name before comparison. An empty or unusable holder name is treated as a provider response fault and is not billed to the customer.
+### 3.2 Empty holder name – KMF-4651
 
-### 2.3 Duplicate Processing and Billing
+The ticket explicitly reports an empty holder name for KMF-4651.
 
-The original implementation did not adequately protect repeated logical requests using the customer transaction reference.
+An empty name is not a valid successful holder response. The original first-name comparison logic also needed protection against empty strings.
 
-The customer reported 34 checks against 16 accounts. The difference is 18 checks, equivalent to ₹45.00 at the stated ₹2.50 fee.
+**Corrective action implemented:**
+- Validate the holder name before comparison.
+- Reject empty or whitespace-only holder names as invalid provider responses.
+- Return a provider fault instead of allowing an exception or returning misleading data.
+- Do not add a customer charge for this unsuccessful application response.
 
-The ticket also states that the client retries server-error responses up to four times in total. Without idempotency and provider repeat protection, retries can result in repeated provider calls and duplicate customer charges.
+The original transaction-level provider response was not retained in the submitted evidence, so the precise provider payload for KMF-4651 cannot be independently confirmed.
+
+### 3.3 Repeated errors – KMF-4644
+
+The customer reported errors on every attempt for KMF-4644 and an expected name of ISHA VARGHESE.
+
+An empty or malformed provider response could cause failures during name processing. However, the ticket alone does not establish the exact cause of every failed attempt.
+
+**Corrective action implemented:**
+- Validate provider response structure and required fields.
+- Handle invalid provider responses without exposing internal exceptions.
+- Apply bounded retry handling for transient provider failures.
+- Avoid customer charges when the application does not receive a usable successful result.
+
+The original transaction-level logs and provider trace for KMF-4644 are not available in the submitted evidence. The exact failure cause remains unverified.
+
+### 3.4 Duplicate processing and unexpected billing
+
+The customer reported 34 checks against 16 accounts, a difference of 18 checks.
+
+At ₹2.50 per check:
+
+18 × ₹2.50 = ₹45.00 potential excess billing.
+
+The customer also reported that its client retries server-error responses up to four attempts in total. Without idempotency and provider repeat protection, repeated attempts for the same logical request can result in duplicate processing and charges.
+
+**Corrective action implemented:**
+- Identify a logical customer request using `(X-Account-Id, X-Txn-Ref)`.
+- Return the cached response when the same transaction reference and request body are received again.
+- Return HTTP 409 if the same transaction reference is reused with a different request body.
+- Use a consistent provider repeat-protection token across retries for the same logical lookup.
+- Verify provider-side repeat protection using the mock provider's billable usage counter.
+
+The ₹45.00 amount is a potential discrepancy calculated from the customer's reported counts. It is not a confirmed refund amount. The original transaction-level ledger must be reconciled before confirming any refund.
+
+### 3.5 Provider error-code handling – M17 and M93
+
+The supplied provider documentation defines:
+
+- **M17:** Temporary problem on the provider side; retry later.
+- **M93:** Account reference rejected.
+
+The current service implementation maps both M17 and M93 to `REQUEST_REJECTED` with HTTP 400.
+
+This is incorrect for M17 because a temporary provider-side failure should not be described as an invalid account reference.
+
+**Finding:** M17 handling is a known implementation/documentation mismatch and requires correction. It must be handled as a transient provider failure, not as a permanent account rejection.
+
+M93 also has an unresolved contract discrepancy: the provider documentation describes it as an account-reference rejection, but the mock provider can emit M93 with a partner-credentials-invalid message. This requires confirmation with the provider before assigning a definitive meaning to every M93 response.
+
+### 3.6 Name mismatch – KMF-4437
+
+The ticket reports that the expected first name was ESHA while the provider returned ISHA.
+
+The current comparison logic compares the first names without case sensitivity. ESHA and ISHA therefore produce a mismatch.
+
+The available ticket evidence does not prove that the provider database is outdated.
 
 **Corrective action:**
+- Preserve the mismatch result rather than treating it as a successful match.
+- Do not claim stale provider data without independent verification.
+- Request source-data confirmation if the customer disputes the returned name.
 
-- Use `(X-Account-Id, X-Txn-Ref)` to identify a logical request in the existing service.
-- Return the cached result for a repeated request with the same transaction reference and body.
-- Return HTTP 409 when the same transaction reference is reused with a different body.
-- Send a consistent provider repeat-protection token across retries for one logical lookup.
-- Verify retry behaviour using the mock provider's billable usage counter.
+## 4. Logging and Privacy
 
-The ₹45.00 figure is the potential excess implied by the ticket's reported counts; it is not an independently verified refund amount.
+The original implementation risked exposing account references, expected names and raw provider responses in application logs.
 
-### 2.4 Provider Error and Billing Handling
+**Corrective action implemented:**
+- Avoid logging complete account references and customer names.
+- Avoid logging raw provider payloads.
+- Use generic operational messages for provider failures.
+- Retain only limited operational information needed for troubleshooting.
 
-Provider responses include successful holder results, no-holder results, temporary failures, rejected references, throttling, and service failures.
+The original runtime log file was excluded from the public submission because it contained sensitive account-reference-like values. Consequently, transaction-level log lines are not reproduced in this RCA. The ticket details above are the retained incident evidence.
 
-A successful provider lookup with no holder is still a billable provider outcome according to the supplied provider documentation. This does not mean every provider error should be charged to the customer.
+## 5. Recurrence Prevention
 
-**Corrective action:** Separate customer billing from provider-side billing. Successful application outcomes are charged according to the customer fee policy; unsuccessful application responses are not charged to the customer.
+The following controls were implemented or identified:
 
-The current implementation maps M93 to `REQUEST_REJECTED` without a customer charge. However, the supplied provider documentation describes M93 as an account-reference rejection, while the mock provider emits M93 with the note "Partner credentials invalid for this branch". This discrepancy remains an unresolved provider-contract ambiguity.
+1. Support both known provider holder-name field variants.
+2. Validate account references and required request identifiers.
+3. Validate holder names and other required provider fields before accepting a response.
+4. Use customer-level idempotency to prevent duplicate processing.
+5. Use provider repeat protection across retries for the same logical lookup.
+6. Apply bounded provider timeouts and retry handling.
+7. Avoid customer charges for unsuccessful application responses.
+8. Use per-request locks so unrelated customer requests are not blocked by a provider network call.
+9. Add regression tests for validation, retries, billing, idempotency and concurrency.
+10. Correct M17 handling so temporary provider failures are not reported as permanent account-reference rejections.
 
-M17 is documented and implemented by the mock as an account-reference rejection.
+## 6. Verification
 
-### 2.5 Name Mismatch Report – KMF-4437
+The local automated test suite completed with:
 
-The ticket reports an expected first name of ESHA and a provider-returned first name of ISHA.
+- **37 tests passed**
+- **14 warnings**
 
-The service's first-name comparison therefore produces a mismatch. The available ticket and logs do not establish that this result was caused by stale provider data.
-
-**Corrective action:** Treat the result as a genuine comparison mismatch unless the source data is independently corrected or verified. The incident evidence does not justify claiming that the provider database is out of date.
-
-## 3. Logging and Privacy
-
-The original implementation could expose sensitive account references, expected names, and raw provider responses in logs.
-
-**Risk:** Sensitive customer information may be exposed unnecessarily.
-
-**Corrective action:** Use generic operational log messages and avoid logging full account references, customer names, or raw provider payloads.
-
-## 4. Corrective Actions Implemented
-
-- Support both provider holder-name field variants.
-- Validate holder names before comparison.
-- Reject invalid account references and blank identifiers.
-- Return standardized error envelopes for request validation failures.
-- Add customer-level idempotency and replay handling.
-- Add provider repeat protection across retries.
-- Avoid customer charges for unsuccessful application responses.
-- Use bounded provider timeouts and retry handling.
-- Use per-request-key locks so unrelated customers are not blocked by a provider network call.
-- Add regression tests for service and wrapper behaviour.
-
-## 5. Verification
-
-The local automated test suite completed with 37 passing tests and 14 warnings.
-
-The tests cover successful checks, alternate holder-name fields, rejected references, idempotency, key mismatches, provider retries, timeouts, invalid requests, blank holder names, usage records, and concurrent requests.
+The tests cover successful checks, alternate holder-name fields, rejected references, idempotency, key mismatches, provider retries, timeouts, invalid requests, blank holder names, usage records and concurrent requests.
 
 A real mock-provider retry test verifies that a transient retry does not create an additional provider billable lookup for the same logical request.
 
-## 6. Limitations and Follow-up
+The test result verifies the submitted local implementation. It does not independently verify production billing records or the provider's live contract.
 
-- The reported 34-versus-16 billing discrepancy should be reconciled against the original transaction-level ledger before confirming any refund.
-- KMF-4644 should be checked against its original provider response and trace information if those records are available.
-- The M93 meaning and provider repeat-protection header require confirmation because the supplied documentation and executable mock differ.
-- Billing and idempotency state are in memory. They are not persistent across restarts or shared across multiple workers.
+## 7. Limitations and Follow-up
+
+- Reconcile the reported 34-versus-16 usage discrepancy against the original transaction-level ledger before confirming any refund.
+- Retrieve the original provider response and trace information for KMF-4644 if available.
+- Confirm the correct M17 handling and provider repeat-protection header with the provider.
+- Resolve the M93 documentation/mock discrepancy with the provider.
+- Billing and idempotency state are currently held in memory. They do not persist across restarts or coordinate across multiple workers.
 - Production deployment should use persistent shared storage and atomic transaction handling.
+
+## 8. Conclusion
+
+The investigation identified weaknesses in provider response parsing, empty-name validation, retry protection, idempotency and billing safeguards.
+
+The implementation includes corrective handling and regression tests for these areas. The M17 mapping remains a known issue requiring correction, while the reported billing discrepancy and individual transaction failures require original transaction-level evidence before they can be considered fully reconciled.
