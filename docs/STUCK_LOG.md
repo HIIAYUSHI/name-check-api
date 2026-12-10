@@ -1,49 +1,116 @@
-# Stuck Log
+# Investigation and Stuck Log
 
-This log records three debugging situations that took additional investigation during the Name Check API assignment.
+## 1. Initial investigation
 
-## 1. Retry protection was not preventing duplicate provider calls
+Reviewed the service, wrapper, mock provider, tests, API documentation, and support ticket.
 
-**What got me stuck:**  
-The wrapper and service needed to protect a logical lookup from being billed more than once when a provider request was retried. However, the supplied provider documentation and mock implementation used different header names. The documentation specified `X-Repeat-Guard`, while the mock provider read `X-Replay-Token`.
+The investigation focused on:
+- Duplicate provider calls and billing during retries.
+- Incorrect success and usage response structures.
+- Request validation and error response consistency.
+- Lock contention during provider requests.
+- Invalid or empty provider response fields.
+- Regression-test compatibility.
 
-**What I investigated:**  
-I compared the provider documentation with the mock provider implementation and traced the outbound request headers. I also checked whether the same logical request reused its retry-protection key.
+## 2. Issues identified and corrections
 
-**How I resolved it:**  
-I updated the implementation to send the header expected by the supplied mock provider and added retry tests. The tests verified that the same key was reused across attempts and that a transient retry resulted in only one billable provider call.
+### Retry and duplicate billing
 
-**What remains uncertain:**  
-The external provider's actual expected header still needs confirmation because its documentation and the supplied mock disagree.
+The wrapper and service used a repeat-protection header that did not match the mock provider implementation.
 
-## 2. Regression tests failed after restoring the original service
+- Updated outbound provider requests to use `X-Replay-Token`.
+- Added retry integration tests against the mock provider.
+- Verified that a transient retry results in only one billable provider call.
+- Verified that a repeated logical request is served without an additional charge.
 
-**What got me stuck:**  
-During regression checking, I temporarily restored the original service implementation. The service smoke tests then produced 10 failures and 3 passes. This made it difficult to distinguish actual application problems from test-fixture assumptions.
+**Remaining ambiguity:** `provider/PROVIDER_DOCS.md` documents `X-Repeat-Guard`, while the supplied mock provider reads `X-Replay-Token`. The implementation follows the mock provider contract. The actual external provider's expected header must be confirmed before production integration.
 
-**What I investigated:**  
-I checked the test setup in `tests/conftest.py` and found that the fixture assumed certain in-memory cache attributes would always exist on the service module.
+### Response structure
 
-**How I resolved it:**  
-I made the fixture defensive by checking whether optional cache and request-lock attributes existed before clearing them. This allowed the tests to work with different service implementations without assuming identical internal state.
+Updated `/v1/check` to return `account_masked` in the documented format, retaining the last seven account-reference characters.
 
-**What I learned:**  
-Test fixtures should depend on the interfaces they actually need, not on internal attributes that may differ between implementations.
+Updated `/v1/usage` to return an object containing:
+- `account_id`
+- `currency`
+- `total`
+- `items`
 
-## 3. One slow provider request could block another customer's request
+Each usage item includes its idempotency key, result code, and amount.
 
-**What got me stuck:**  
-The initial locking approach risked holding a shared lock while waiting for the provider. A slow provider response could therefore delay unrelated customers' requests.
+### Concurrency and locking
 
-**What I investigated:**  
-I traced where locks were acquired and released around provider calls. I also considered what would happen if one request remained blocked while another customer submitted a lookup.
+The original global-lock approach could block unrelated customer requests while waiting for the provider.
 
-**How I resolved it:**  
-I introduced per-request-key locks and restricted global-lock usage to shared cache and ledger operations. Provider calls were moved outside the global lock. I then added a concurrency test that pauses one customer's provider request and checks whether another customer's request can complete independently.
+- Added per-request-key locks.
+- Limited global-lock usage to shared cache and ledger operations.
+- Kept provider calls outside the global lock.
+- Added concurrency tests verifying that a second customer's request can complete while the first customer's provider call is paused.
 
-**What I learned:**  
-Locks should protect shared state for the shortest necessary duration. Network calls should not hold a global application lock.
+### Validation and provider responses
 
----
+Added consistent 400 error-envelope handling for malformed requests and missing or invalid required values.
 
-These investigations helped me understand the difference between application defects, test-fixture assumptions, and integration-contract ambiguity. I verified the updated implementation with the regression tests.
+Added checks for:
+- Invalid account-reference format.
+- Blank account IDs and transaction references.
+- Blank idempotency keys.
+- Missing or blank holder names.
+- Missing or blank account metadata.
+
+Invalid provider responses are handled as upstream failures rather than successful checks. Sensitive account and transaction values are not included in the new generic error log messages.
+
+## 3. Support-ticket findings
+
+### Ticket #7318 – Usage discrepancy
+
+The ticket reports 34 recorded checks against 16 accounts.
+
+- Difference: 18 checks.
+- Potential amount at ₹2.50 per check: ₹45.00.
+
+This is a calculated discrepancy, not a confirmed duplicate-charge or refund amount. Transaction-level reconciliation is required.
+
+### KMF-4651 – Empty holder name
+
+An empty holder-name response can cause downstream processing problems. Validation was added to reject blank holder names.
+
+### KMF-4644 – Repeated errors
+
+The ticket describes repeated errors. The available evidence does not conclusively establish their root cause or prove that every occurrence resulted in a duplicate charge.
+
+### KMF-4437 – Name mismatch
+
+The reported expected name was ESHA, while the returned name was ISHA. The mismatch is consistent with a difference between the expected and provider-returned names. There is insufficient evidence to conclude that stale provider data caused it.
+
+## 4. Edge cases and evidence
+
+- Provider response fields may use different names, including `HolderName` and `accountHolder`.
+- Empty-name handling must not assume a non-empty string or split a blank value.
+- A permanent provider rejection such as M17 must not be retried as a transient failure.
+- A valid JSON failure response should be returned without unnecessary retries.
+- A provider throttle response may affect provider-side billing differently from customer-side billing. These are separate accounting concerns.
+- M29 and M93 require careful interpretation against the supplied ticket and provider evidence. The M93 reference has conflicting documentation and mock-provider evidence; it has not been treated as conclusively rejected.
+
+## 5. Regression testing
+
+The original service implementation was temporarily restored for a regression check. The service smoke-test file produced 10 failures and 3 passes. The updated service implementation was then restored.
+
+The test fixture was made defensive so it does not assume that every service implementation exposes the same in-memory cache attributes.
+
+Additional tests cover:
+- Provider retry billing.
+- Concurrent requests from different customers.
+- Invalid and missing request values.
+- Whitespace-only account IDs and transaction references.
+- Whitespace-only holder names.
+- No customer charge for invalid provider responses.
+
+## 6. Final verification
+
+Latest full test run:
+
+- **37 tests passed**
+- **14 warnings**
+- Runtime: approximately 33 seconds.
+
+The warnings were deprecation warnings from the test-client dependency stack; they
